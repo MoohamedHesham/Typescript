@@ -1,0 +1,17 @@
+{
+  "name": "mohamed-hesham-c48-node.js-sat-12-6-pm-online-typescript01121580275",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc --watch",
+    "dev": "node --watch dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

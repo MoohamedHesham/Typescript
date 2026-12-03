@@ -1,0 +1,64 @@
+---
+title: Simple Notes Management System - UML Class Diagram
+---
+classDiagram
+    direction TB
+
+    class User {
+        +id: number
+        +name: string
+        #email: string
+        -password: string
+        #phone: string
+        -_age: number
+        -notebooks: NoteBook[]
+        +constructor(id, name, email, password, phone, age)
+        +get age() number
+        +set age(value: number) void
+        +checkPassword(password: string) boolean
+        +changePassword(oldPassword: string, newPassword: string) boolean
+        +getEmail() string
+        +addNotebook(notebook: NoteBook) void
+        +removeNotebook(notebookId: number) boolean
+        +getNotebooks() NoteBook[]
+        +displayInfo() void
+    }
+
+    class Admin {
+        +constructor(id, name, email, password, phone, age)
+        +manageNotes(notebook: NoteBook, action, noteId?, newContent?) void
+        +displayInfo() void
+    }
+
+    class NoteBook {
+        +id: number
+        +name: string
+        -notes: Note[]
+        -nextNoteId: number
+        +addNote(title: string, content: string, author: User) Note
+        +removeNote(noteId: number) boolean
+        +getNote(noteId: number) Note
+        +getNotes() Note[]
+        +clear() void
+    }
+
+    class Note {
+        +id: number
+        +title: string
+        +content: string
+        +author: User
+        +get userId() number
+        +preview(length: number) string
+    }
+
+    class Storage~T~ {
+        -items: T[]
+        +addItem(item: T) void
+        +removeItem(item: T) boolean
+        +getAllItems() T[]
+    }
+
+    User <|-- Admin : Inheritance (is-a)
+    User "1" o-- "0..*" NoteBook : Aggregation (owns)
+    NoteBook "1" *-- "0..*" Note : Composition (contains)
+    Note "0..*" --> "1" User : Association (author)
